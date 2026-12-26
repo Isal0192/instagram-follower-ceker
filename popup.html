@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG Follower Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>IG Follower Manager</h1>
+      </div>
+      <span id="connectionBadge" class="badge badge-muted">Memeriksa...</span>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Following</span>
+        <strong id="statFollowing">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Followers</span>
+        <strong id="statFollowers">-</strong>
+      </div>
+      <div class="stat-card accent">
+        <span class="stat-label">Gak Folback</span>
+        <strong id="statNotBack">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Fans</span>
+        <strong id="statFans">-</strong>
+      </div>
+    </section>
+
+    <section class="actions-bar">
+      <button id="scanBtn" class="btn btn-primary">Scan Akun</button>
+      <button id="exportCsvBtn" class="btn btn-secondary" disabled>CSV</button>
+      <button id="exportJsonBtn" class="btn btn-secondary" disabled>JSON</button>
+    </section>
+
+    <div id="statusBox" class="status-box hidden"></div>
+
+    <section class="controls">
+      <div class="tabs">
+        <button class="tab active" data-tab="not_back">Gak Folback</button>
+        <button class="tab" data-tab="fans">Fans</button>
+        <button class="tab" data-tab="mutuals">Mutual</button>
+        <button class="tab" data-tab="whitelist">Whitelist</button>
+        <button class="tab" data-tab="osint">OSINT</button>
+      </div>
+      <input
+        id="searchInput"
+        type="text"
+        class="search-input"
+        placeholder="Cari username atau nama..."
+      />
+    </section>
+
+    <section class="list-toolbar">
+      <label class="checkbox-label">
+        <input type="checkbox" id="selectAllCheckbox" />
+        <span>Pilih semua (<span id="selectedCount">0</span>)</span>
+      </label>
+      <div class="select-group">
+        <select id="modeSelect" class="delay-select" title="Metode unfollow">
+          <option value="api">Mode API</option>
+          <option value="dom">Mode DOM Klik</option>
+        </select>
+        <select id="delaySelect" class="delay-select" title="Jeda antar unfollow">
+          <option value="safe">Jeda Aman (8-15d)</option>
+          <option value="normal">Jeda Normal (5-9d)</option>
+        </select>
+      </div>
+    </section>
+
+    <ul id="userList" class="user-list">
+      <li class="empty-state">Buka instagram.com lalu klik <strong>Scan Akun</strong>.</li>
+    </ul>
+
+    <section id="osintPanel" class="osint-panel hidden">
+      <div class="osint-search">
+        <input
+          id="osintInput"
+          type="text"
+          class="search-input"
+          placeholder="Masukkan username (tanpa @)..."
+        />
+        <button id="osintBtn" class="btn btn-primary">Cek Profil</button>
+      </div>
+      <div id="osintResult" class="osint-result empty-state">
+        Masukkan username untuk melihat info publik akun.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="unfollowBtn" class="btn btn-danger" disabled>Unfollow Terpilih (0)</button>
+      <button id="stopBtn" class="btn btn-secondary hidden">Stop</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
